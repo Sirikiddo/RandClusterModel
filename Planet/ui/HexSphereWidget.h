@@ -85,6 +85,8 @@ private:
 
     QString overlayText_;
     QLabel* hudLabel_ = nullptr;
+    QLabel* resourceLabel_ = nullptr;
+    QLabel* overlayLabel_ = nullptr;
     QFrame* placementPanel_ = nullptr;
     QFrame* placementContent_ = nullptr;
     QToolButton* placementToggleButton_ = nullptr;

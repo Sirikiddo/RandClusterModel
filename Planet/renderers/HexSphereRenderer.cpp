@@ -1516,7 +1516,7 @@ void HexSphereRenderer::renderScene(const RenderGraph& graph, const RenderCamera
         envCubemap_, sceneDepthTexture_, planetRadiusAtlas_,
         planetSurfaceKindAtlas_, planetShoreDistanceAtlas_,
         vaoWater_ };
-    //waterRenderer_->render(ctx, waterResources);
+    waterRenderer_->render(ctx, waterResources);
     entityRenderer_->renderEntities(ctx);
     overlayRenderer_->render(ctx);
 
@@ -1594,7 +1594,7 @@ void HexSphereRenderer::renderScene(const RenderGraph& graph, const RenderCamera
         // Русло лежит на рельефе: смещаем глубину к камере, чтобы на ровных
         // участках и кромках клиффов не было мерцания/исчезновения ленты.
         gl_->glEnable(GL_POLYGON_OFFSET_FILL);
-        gl_->glPolygonOffset(-1.0f, -1.0f);
+        gl_->glPolygonOffset(-2.0f, -2.0f);
 
         // Осевая линия-подложка (GL_LINES через progRiverLine_) удалена: она
         // проступала сквозь полупрозрачную ленту воды как тёмная полоска
@@ -1618,7 +1618,7 @@ void HexSphereRenderer::renderScene(const RenderGraph& graph, const RenderCamera
                 // местах перехода. Поднимаем долю, сохраняя пропорциональность
                 // уровню, чтобы река не проступала сквозь настоящие горы впереди.
                 gl_->glUniform1f(uRiverDepthTolerance_,
-                    std::max(0.003f, 0.30f * scene.heightStep()));
+                    std::max(0.003f, 0.45f * scene.heightStep()));
             }
         }
         else if (uRiverDepthTolerance_ >= 0) {

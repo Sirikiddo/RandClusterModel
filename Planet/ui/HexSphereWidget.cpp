@@ -1,4 +1,4 @@
-﻿#include "ui/HexSphereWidget.h"
+#include "ui/HexSphereWidget.h"
 
 #include <QKeyEvent>
 #include <QLabel>
@@ -12,6 +12,7 @@
 #include <QElapsedTimer>
 #include <QPainter>
 #include <QPaintEvent>
+#include <QGraphicsDropShadowEffect>
 #include <QPixmap>
 #include <QResizeEvent>
 #include <QSize>
@@ -46,6 +47,29 @@ HexSphereWidget::HexSphereWidget(const AppViewConfig& viewConfig,
     hudLabel_->setWordWrap(true);
     hudLabel_->setMaximumWidth(420);
     hudLabel_->setStyleSheet("QLabel { background: rgba(0,0,0,140); color: white; padding: 6px; border-radius: 8px; }");
+
+    // Отдельный оверлей для нижней строки статистики (раньше рисовалась
+    // через QPainter поверх GL-поверхности, что давало двойное сглаживание).
+    overlayLabel_ = new QLabel(this);
+    overlayLabel_->setAttribute(Qt::WA_TransparentForMouseEvents);
+    overlayLabel_->setStyleSheet("QLabel { color: white; font-weight: 600; }");
+
+    if (!viewConfig_.isContributorMode()) {
+        resourceLabel_ = new QLabel(this);
+        resourceLabel_->setAttribute(Qt::WA_TransparentForMouseEvents);
+        resourceLabel_->setStyleSheet("QLabel { color: white; font-weight: 600; }");
+    }
+
+    auto addShadow = [](QLabel* label) {
+        if (!label) return;
+        auto* shadow = new QGraphicsDropShadowEffect(label);
+        shadow->setBlurRadius(2);
+        shadow->setColor(QColor(0, 0, 0, 180));
+        shadow->setOffset(1, 1);
+        label->setGraphicsEffect(shadow);
+    };
+    addShadow(overlayLabel_);
+    addShadow(resourceLabel_);
     if (viewConfig_.isContributorMode()) {
         hudLabel_->setText("Contributor mode: RMB drag rotate | wheel zoom | Reset View");
     }
@@ -294,55 +318,31 @@ void HexSphereWidget::paintGL() {
     else {
         overlayText_ = QString("contributor:1  dt:%1ms").arg(QString::number(dt * 1000.0f, 'f', 2));
     }
-}
 
-void HexSphereWidget::paintEvent(QPaintEvent* e) {
-    // 1) ������� ����� QOpenGLWidget ��������� �������� GL ����
-    QOpenGLWidget::paintEvent(e);
-
-    // 2) ������ ������ ����� (��� � 2D) ������ �����
-    if (overlayText_.isEmpty()) return;
-    
-    // ===== ОТОБРАЖЕНИЕ РЕСУРСОВ В ПРАВОМ ВЕРХНЕМ УГЛУ =====
-    if (!viewConfig_.isContributorMode()) {
+    // Обновляем отдельные QLabel-оверлеи (Qt рендерит их обычным 2D-пайплайном,
+    // без MSAA/GL, поэтому текст остаётся чётким).
+    if (overlayLabel_) {
+        overlayLabel_->setText(overlayText_);
+        overlayLabel_->adjustSize();
+        overlayLabel_->move(10, height() - overlayLabel_->height() - 12);
+    }
+    if (!viewConfig_.isContributorMode() && resourceLabel_) {
         const PlayerResources& resources = inputController_.getPlayerResources();
-
-        QPainter p(this);
-        p.setRenderHint(QPainter::TextAntialiasing, true);
-
-        // Белый текст с чёрной тенью для читаемости
-        QColor textColor(255, 255, 255);
-        QColor shadowColor(0, 0, 0, 180);
-
-        // Формируем строку с ресурсами
-        QString resourceText = QString("Resources: Iron: %1  Copper: %2  Gold: %3  Diamond: %4")
+        const QString resourceText = QString("Resources: Iron: %1  Copper: %2  Gold: %3  Diamond: %4")
             .arg(resources.getResource(ResourceType::Iron))
             .arg(resources.getResource(ResourceType::Copper))
             .arg(resources.getResource(ResourceType::Gold))
             .arg(resources.getResource(ResourceType::Diamond));
-
-        // Вычисляем размер текста
-        QFontMetrics metrics(p.font());
-        QRect textRect = metrics.boundingRect(resourceText);
-
-        // Позиция: правый верхний угол с отступом
-        int margin = 15;
-        int x = width() - textRect.width() - margin;
-        int y = margin + textRect.height();
-
-        // Рисуем тень
-        p.setPen(shadowColor);
-        p.drawText(x + 1, y + 1, resourceText);
-
-        // Рисуем текст
-        p.setPen(textColor);
-        p.drawText(x, y, resourceText);
+        resourceLabel_->setText(resourceText);
+        resourceLabel_->adjustSize();
+        resourceLabel_->move(width() - resourceLabel_->width() - 15, 15);
     }
+}
 
-    QPainter p(this);
-    p.setRenderHint(QPainter::TextAntialiasing, true);
-    p.setPen(Qt::white);
-    p.drawText(10, height() - 12, overlayText_);
+void HexSphereWidget::paintEvent(QPaintEvent* e) {
+    // GL-поверхность рисуется сама; текст теперь в отдельных QLabel-оверлеях,
+    // поэтому здесь ничего рисовать не нужно.
+    QOpenGLWidget::paintEvent(e);
 }
 
 void HexSphereWidget::mousePressEvent(QMouseEvent* e) {
@@ -452,6 +452,15 @@ void HexSphereWidget::updateOverlayLayout() {
             ? placementPanel_->y() + placementPanel_->height() + gap
             : margin;
         hudLabel_->move(margin, hudY);
+    }
+
+    if (resourceLabel_) {
+        resourceLabel_->adjustSize();
+        resourceLabel_->move(width() - resourceLabel_->width() - 15, 15);
+    }
+    if (overlayLabel_) {
+        overlayLabel_->adjustSize();
+        overlayLabel_->move(10, height() - overlayLabel_->height() - 12);
     }
 }
 

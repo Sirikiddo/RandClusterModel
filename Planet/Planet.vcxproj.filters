@@ -198,6 +198,9 @@
     <ClCompile Include="dag\TerrainSerialization.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="generation\OreGenerator.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="contributor\ContributorAsset.h">
@@ -458,22 +461,53 @@
     <ClInclude Include="dag\TerrainSerialization.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="generation\OreGenerator.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="contributor\TreeBuilder.cpp"><Filter>Source Files</Filter></ClCompile>
-    <ClCompile Include="model\OreSystem.cpp"><Filter>Source Files</Filter></ClCompile>
-    <ClCompile Include="renderers\SurfaceAtlasMeshBuilder.cpp"><Filter>Source Files</Filter></ClCompile>
-    <ClCompile Include="tests\DagTransportBenchmark.cpp"><Filter>Source Files</Filter></ClCompile>
-    <ClCompile Include="tests\WaterScreenPassTests.cpp"><Filter>Source Files</Filter></ClCompile>
-    <ClInclude Include="contributor\TreeBuilder.h"><Filter>Header Files</Filter></ClInclude>
-    <ClInclude Include="core\DebugOverlay.h"><Filter>Header Files</Filter></ClInclude>
-    <ClInclude Include="core\EngineFacade.h"><Filter>Header Files</Filter></ClInclude>
-    <ClInclude Include="core\PlayerResources.h"><Filter>Header Files</Filter></ClInclude>
-    <ClInclude Include="dag\InProcessDagPayloads.h"><Filter>Header Files</Filter></ClInclude>
-    <ClInclude Include="model\OreSystem.h"><Filter>Header Files</Filter></ClInclude>
-    <ClInclude Include="renderers\SurfaceAtlasMeshBuilder.h"><Filter>Header Files</Filter></ClInclude>
-    <ClInclude Include="tests\DagTransportBenchmark.h"><Filter>Header Files</Filter></ClInclude>
-    <ClInclude Include="tests\WaterScreenPassTests.h"><Filter>Header Files</Filter></ClInclude>
+    <ClCompile Include="contributor\TreeBuilder.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="model\OreSystem.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="renderers\SurfaceAtlasMeshBuilder.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="tests\DagTransportBenchmark.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="tests\WaterScreenPassTests.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClInclude Include="contributor\TreeBuilder.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="core\DebugOverlay.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="core\EngineFacade.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="core\PlayerResources.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="dag\InProcessDagPayloads.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="model\OreSystem.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="renderers\SurfaceAtlasMeshBuilder.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="tests\DagTransportBenchmark.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="tests\WaterScreenPassTests.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="resources\water\water_common.glsl">
@@ -494,6 +528,12 @@
     <None Include="resources\water\water_surface.glsl">
       <Filter>Resource Files</Filter>
     </None>
+    <None Include="resources\water\water_shell.vert" />
+    <None Include="resources\water\water_shell.frag" />
+    <None Include="resources\water\water_common.glsl" />
+    <None Include="resources\water\water_intersection.glsl" />
+    <None Include="resources\water\water_surface.glsl" />
+    <None Include="resources\water\water_shading.glsl" />
   </ItemGroup>
   <ItemGroup>
     <QtMoc Include="ui\HexSphereWidget.h">
@@ -507,10 +547,18 @@
     </QtMoc>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="generation\RiverGenerator.cpp"><Filter>Source Files</Filter></ClCompile>
-    <ClCompile Include="renderers\WaterShaderUniforms.cpp"><Filter>Source Files</Filter></ClCompile>
-    <ClInclude Include="generation\RiverGenerator.h"><Filter>Header Files</Filter></ClInclude>
-    <ClInclude Include="renderers\WaterShaderUniforms.h"><Filter>Header Files</Filter></ClInclude>
+    <ClCompile Include="generation\RiverGenerator.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="renderers\WaterShaderUniforms.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClInclude Include="generation\RiverGenerator.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="renderers\WaterShaderUniforms.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <None Include="resources\water\water_shell.vert">
       <Filter>Resource Files</Filter>
     </None>
@@ -543,32 +591,74 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="tests\RiverGeneratorTests.cpp"><Filter>Source Files</Filter></ClCompile>
-    <ClInclude Include="tests\RiverGeneratorTests.h"><Filter>Header Files</Filter></ClInclude>
-    <ClCompile Include="tests\TopologyTests.cpp"><Filter>Source Files</Filter></ClCompile>
-    <ClInclude Include="tests\TopologyTests.h"><Filter>Header Files</Filter></ClInclude>
-    <ClCompile Include="tests\SurfaceAtlasDistanceTests.cpp"><Filter>Source Files</Filter></ClCompile>
-    <ClInclude Include="tests\SurfaceAtlasDistanceTests.h"><Filter>Header Files</Filter></ClInclude>
+    <ClCompile Include="tests\RiverGeneratorTests.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClInclude Include="tests\RiverGeneratorTests.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClCompile Include="tests\TopologyTests.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClInclude Include="tests\TopologyTests.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClCompile Include="tests\SurfaceAtlasDistanceTests.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClInclude Include="tests\SurfaceAtlasDistanceTests.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <Filter Include="Documentation"><UniqueIdentifier>{BA4D2F16-8DA2-4B6B-BEDC-E1AC78F9D03E}</UniqueIdentifier></Filter>
+    <Filter Include="Documentation">
+      <UniqueIdentifier>{BA4D2F16-8DA2-4B6B-BEDC-E1AC78F9D03E}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="model\IcosahedralGrid.cpp"><Filter>Source Files</Filter></ClCompile>
-    <ClCompile Include="tests\IcosahedralGridTests.cpp"><Filter>Source Files</Filter></ClCompile>
-    <ClCompile Include="tests\SubdivisionSwitchBenchmark.cpp"><Filter>Source Files</Filter></ClCompile>
-    <ClCompile Include="tests\GeometryComparisonTests.cpp"><Filter>Source Files</Filter></ClCompile>
-    <ClCompile Include="tests\ParticleMotionTests.cpp"><Filter>Source Files</Filter></ClCompile>
-    <ClInclude Include="model\IcosahedralGrid.h"><Filter>Header Files</Filter></ClInclude>
-    <ClInclude Include="tests\IcosahedralGridTests.h"><Filter>Header Files</Filter></ClInclude>
-    <ClInclude Include="tests\SubdivisionSwitchBenchmark.h"><Filter>Header Files</Filter></ClInclude>
-    <ClInclude Include="tests\GeometryComparisonTests.h"><Filter>Header Files</Filter></ClInclude>
-    <ClInclude Include="tests\ParticleMotionTests.h"><Filter>Header Files</Filter></ClInclude>
+    <ClCompile Include="model\IcosahedralGrid.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="tests\IcosahedralGridTests.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="tests\SubdivisionSwitchBenchmark.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="tests\GeometryComparisonTests.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="tests\ParticleMotionTests.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClInclude Include="model\IcosahedralGrid.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="tests\IcosahedralGridTests.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="tests\SubdivisionSwitchBenchmark.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="tests\GeometryComparisonTests.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="tests\ParticleMotionTests.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <None Include="docs\geometry_comparison_task.txt" />
     <None Include=".editorconfig" />
-    <None Include="docs\icosahedral_grid.md"><Filter>Documentation</Filter></None>
-    <ClCompile Include="textures\ProceduralTexture.cpp"><Filter>Source Files</Filter></ClCompile>
-    <ClInclude Include="textures\ProceduralTexture.h"><Filter>Header Files</Filter></ClInclude>
-    <ClInclude Include="generation\RockAppearance.h"><Filter>Header Files</Filter></ClInclude>
+    <None Include="docs\icosahedral_grid.md">
+      <Filter>Documentation</Filter>
+    </None>
+    <ClCompile Include="textures\ProceduralTexture.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClInclude Include="textures\ProceduralTexture.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="generation\RockAppearance.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

@@ -979,7 +979,14 @@ std::vector<float> HexSphereSceneController::buildRiverMesh(std::vector<float>* 
                         static_cast<float>(river.cellIds.front()) * 0.7f;
                     const float s = QVector3D::dotProduct(
                         baseDir, QVector3D(1.0f, 0.6f, 0.3f).normalized());
-                    const float meander = kRiverMeanderAmplitude
+                    // На высоких уровнях (маленькая cellSize) прежняя амплитуда
+                    // изгиба была слишком велика относительно клетки и давала
+                    // самопересечения/петли русла. Масштабируем амплитуду по
+                    // размеру клетки: на L=1/L=2 вид не меняется, на высоких L
+                    // изгиб становится мельче.
+                    const float meanderAmplitude =
+                        kRiverMeanderAmplitude * std::min(1.0f, modelScale);
+                    const float meander = meanderAmplitude
                         * std::sin(s * kRiverMeanderFrequency + phase);
                     baseDir = (baseDir + lateral * meander).normalized();
                 }
@@ -1022,7 +1029,7 @@ std::vector<float> HexSphereSceneController::buildRiverMesh(std::vector<float>* 
             for (int step = 1; step <= kMouthRampSteps; ++step) {
                 const float t = static_cast<float>(step) / static_cast<float>(kMouthRampSteps);
                 Sample water;
-                water.dir = slerpDirection(landDir, mouthDir, 0.5f + 0.45f * t);
+                water.dir = slerpDirection(landDir, mouthDir, 0.5f + 0.15f * t);
                 water.radius = mixf(shoreRadius, mouthRadius, t);
                 water.cellHint = river.cellIds.back();
                 samples.push_back(water);
