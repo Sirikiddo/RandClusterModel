@@ -416,11 +416,16 @@ void HexSphereSceneController::applyTerrainSnapshot(const TerrainSnapshot& snaps
 }
 
 float HexSphereSceneController::autoHeightStep() const {
-    // Reduce the radial height step as subdivision increases so the finer
-    // terrain stays visually flatter and does not overpower the sphere.
-    const float baseStep = 0.05f;
-    const float reductionFactor = 0.4f;
-    return baseStep / (1.0f + L_ * reductionFactor);
+    // Preserve the established L0-L4 appearance. Above L4, cell widths halve
+    // per subdivision, so radial steps must halve too to keep slope proportions.
+    constexpr int referenceLevel = 4;
+    constexpr float baseStep = 0.05f;
+    constexpr float reductionFactor = 0.4f;
+    if (L_ <= referenceLevel) {
+        return baseStep / (1.0f + L_ * reductionFactor);
+    }
+    constexpr float referenceStep = baseStep / (1.0f + referenceLevel * reductionFactor);
+    return std::ldexp(referenceStep, referenceLevel - L_);
 }
 
 void HexSphereSceneController::updateTerrainMesh() {

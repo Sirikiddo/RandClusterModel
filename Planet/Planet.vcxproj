@@ -51,7 +51,7 @@
     <QtLibrarySearchPath>lib</QtLibrarySearchPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="QtSettings">
-    <QtInstall>qt6</QtInstall>
+    <QtInstall>$(PlanetQtInstallation)</QtInstall>
     <QtModules>core;gui;widgets;opengl;openglwidgets;concurrent</QtModules>
     <QtBuildConfig>release</QtBuildConfig>
     <QtHeaderSearchPath>include</QtHeaderSearchPath>
